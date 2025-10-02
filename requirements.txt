@@ -1,0 +1,12 @@
+langchain
+langchain-community
+langchain-openai
+langchain-text-splitters
+openai
+faiss-cpu
+tiktoken
+flask
+flask-cors
+duckduckgo-search
+python-dotenv
+pypdf

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangChain Feature Showcase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Fun AI Playground</h1>
+            <p class="subtitle">Have fun exploring AI capabilities with cutting-edge technology!</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('rag')">📄 RAG</button>
+            <button class="tab-btn" onclick="showTab('conversation')">💬 Conversation</button>
+            <button class="tab-btn" onclick="showTab('chains')">⛓️ Chains</button>
+            <button class="tab-btn" onclick="showTab('agent')">🤖 Agent</button>
+            <button class="tab-btn" onclick="showTab('creative')">✨ Creative</button>
+        </div>
+
+        <!-- RAG Tab -->
+        <div id="rag" class="tab-content active">
+            <h2>RAG (Retrieval-Augmented Generation)</h2>
+            <p class="description">Upload documents and query them with AI-powered context retrieval</p>
+            
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <h3 style="margin-top: 0;">📤 Upload Documents</h3>
+                <div class="input-group">
+                    <label for="file-upload">Upload a text or PDF file:</label>
+                    <input type="file" id="file-upload" accept=".txt,.pdf">
+                    <button onclick="uploadDocument()">📤 Upload & Process</button>
+                    <div id="upload-result" class="result-box" style="margin-top: 10px;"></div>
+                </div>
+            </div>
+            
+            <!-- Query Section -->
+            <div class="query-section">
+                <h3 style="margin-top: 0;">🔍 Query Documents</h3>
+                <div class="input-group">
+                    <label for="rag-query">Ask a question about your uploaded documents:</label>
+                    <textarea id="rag-query" rows="3" placeholder="What is this document about?"></textarea>
+                    <button onclick="queryRAG()">🔍 Query</button>
+                </div>
+            </div>
+            
+            <div id="rag-result" class="result-box"></div>
+            <div id="rag-sources" class="sources-box"></div>
+        </div>
+
+        <!-- Conversation Tab -->
+        <div id="conversation" class="tab-content">
+            <h2>Conversational Memory</h2>
+            <p class="description">Chat with AI that remembers your conversation history</p>
+            
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages"></div>
+                <div class="input-group">
+                    <input type="text" id="chat-input" placeholder="Type your message..." onkeypress="if(event.key === 'Enter') sendMessage()">
+                    <button onclick="sendMessage()">💬 Send</button>
+                    <button onclick="clearConversation()" class="btn-secondary">🗑️ Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chains Tab -->
+        <div id="chains" class="tab-content">
+            <h2>LLM Chains & Prompts</h2>
+            <p class="description">Demonstration of various LangChain processing chains</p>
+            
+            <!-- Translation -->
+            <div class="chain-section">
+                <h3>Translation</h3>
+                <div class="input-group">
+                    <textarea id="translate-text" rows="3" placeholder="Enter text to translate..."></textarea>
+                    <select id="translate-lang">
+                        <option value="Spanish">Spanish</option>
+                        <option value="French">French</option>
+                        <option value="German">German</option>
+                        <option value="Japanese">Japanese</option>
+                        <option value="Chinese">Chinese</option>
+                    </select>
+                    <button onclick="translateText()">Translate</button>
+                </div>
+                <div id="translate-result" class="result-box"></div>
+            </div>
+
+            <!-- Summarization -->
+            <div class="chain-section">
+                <h3>Summarization</h3>
+                <div class="input-group">
+                    <textarea id="summarize-text" rows="5" placeholder="Enter long text to summarize..."></textarea>
+                    <button onclick="summarizeText()">Summarize</button>
+                </div>
+                <div id="summarize-result" class="result-box"></div>
+            </div>
+
+            <!-- Sentiment Analysis -->
+            <div class="chain-section">
+                <h3>Sentiment Analysis</h3>
+                <div class="input-group">
+                    <textarea id="sentiment-text" rows="3" placeholder="Enter text to analyze sentiment..."></textarea>
+                    <button onclick="analyzeSentiment()">Analyze</button>
+                </div>
+                <div id="sentiment-result" class="result-box"></div>
+            </div>
+        </div>
+
+        <!-- Agent Tab -->
+        <div id="agent" class="tab-content">
+            <h2>AI Agent with Tools</h2>
+            <p class="description">Agent can use web search and calculator tools</p>
+            
+            <div class="input-group">
+                <label for="agent-query">Ask the agent anything (it can search the web or calculate):</label>
+                <textarea id="agent-query" rows="3" placeholder="What's the latest news about AI? Or: Calculate 15 * 234 + 89"></textarea>
+                <button onclick="queryAgent()">🤖 Ask Agent</button>
+            </div>
+            
+            <div id="agent-result" class="result-box"></div>
+        </div>
+
+        <!-- Creative Tab -->
+        <div id="creative" class="tab-content">
+            <h2>Creative Story Generation</h2>
+            <p class="description">Multi-step chain to create creative stories</p>
+            
+            <div class="input-group">
+                <label for="story-topic">Story Topic:</label>
+                <input type="text" id="story-topic" placeholder="e.g., A robot learning to paint">
+                
+                <label for="story-genre">Genre:</label>
+                <select id="story-genre">
+                    <option value="fantasy">Fantasy</option>
+                    <option value="sci-fi">Sci-Fi</option>
+                    <option value="mystery">Mystery</option>
+                    <option value="adventure">Adventure</option>
+                    <option value="horror">Horror</option>
+                </select>
+                
+                <button onclick="generateStory()">✨ Generate Story</button>
+            </div>
+            
+            <div id="story-outline" class="result-box"></div>
+            <div id="story-result" class="result-box"></div>
+        </div>
+
+
+
+        <footer>
+            <p>Built with LangChain + OpenAI | <span id="status">Checking status...</span></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
